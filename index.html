@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIIRAA WEBSITE</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: url('https://files.catbox.moe/7tbhtm.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    text-align: center;
+}
+
+/* overlay gelap */
+body::before {
+    content:"";
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,0.6);
+    z-index:-1;
+}
+
+.container {
+    padding: 20px;
+}
+
+.card {
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    margin: 15px auto;
+    padding: 20px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 0 15px rgba(0,255,200,0.3);
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+input, textarea {
+    width: 90%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+.btn {
+    margin-top: 10px;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg,#00ffcc,#00ccff);
+    cursor: pointer;
+    color:black;
+    font-weight:bold;
+}
+
+.btn:hover {
+    opacity:0.8;
+}
+
+.stars span {
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.active {
+    color: gold;
+}
+
+.comment-box {
+    text-align: left;
+    margin-top: 10px;
+    background: rgba(0,0,0,0.3);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+/* tombol start */
+#startAudio {
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:black;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:9999;
+font-size:20px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="musik" loop preload="auto">
+    <source src="https://files.catbox.moe/hx7oz0.mp3" type="audio/mpeg">
+</audio>
+
+<div id="startAudio">▶️ MASUK KE WEBSITE</div>
+
+<script>
+const audio = document.getElementById("musik");
+const startLayer = document.getElementById("startAudio");
+
+startLayer.addEventListener("click", () => {
+    audio.volume = 0.7;
+    audio.play();
+    startLayer.style.display = "none";
+});
+</script>
+
+<div class="container">
+    <h1>MIIRAA WEBSITEKU</h1>
+
+    <div class="card">
+        <h2>DANA</h2>
+        <p>083861426415</p>
+    </div>
+
+    <div class="card">
+        <h2>GOPAY</h2>
+        <p>083861426415</p>
+    </div>
+
+    <div class="card">
+        <h2>QRIS</h2>
+        <p>Scan di bawah ini:</p>
+        <img src="https://files.catbox.moe/m7zj9g.jpg" 
+        style="width:85%; max-width:300px; border-radius:12px;">
+    </div>
+
+    <div class="card">
+        <h2>📤 Upload Bukti</h2>
+        <input type="file">
+        <button class="btn" onclick="kirim()">Kirim</button>
+        <p id="notif"></p>
+    </div>
+
+    <div class="card">
+        <h2>⭐ Rating</h2>
+        <input type="text" id="namaRating" placeholder="Nama">
+        <div class="stars">
+            <span onclick="rate(1)">⭐</span>
+            <span onclick="rate(2)">⭐</span>
+            <span onclick="rate(3)">⭐</span>
+            <span onclick="rate(4)">⭐</span>
+            <span onclick="rate(5)">⭐</span>
+        </div>
+        <button class="btn" onclick="kirimRating()">Kirim Rating</button>
+        <div id="listRating"></div>
+    </div>
+
+    <div class="card">
+    <h2>💬 Komentar</h2>
+    <input type="text" id="nama" placeholder="Nama">
+    <input type="text" id="fotoLink" placeholder="Link foto (upload dulu)">
+    <textarea id="pesan" placeholder="Pesan..."></textarea>
+    <button class="btn" onclick="kirimKomentar()">Kirim</button>
+
+    <div id="listKomentar"></div>
+<div class="card">
+    <h2>📞 Contact</h2>
+    <p>Admin 1: 083861426415</p>
+    <a href="https://wa.me/6283861426415" target="_blank" class="btn">Chat Admin 1</a>
+
+    <br><br>
+
+    <p>Admin 2: 083821358242</p>
+    <a href="https://wa.me/6283821358242" target="_blank" class="btn">Chat Admin 2</a>
+</div>
+
+    <div class="card">
+        <h2>📢 Channel</h2>
+        <a href="https://whatsapp.com/channel/0029VbApuKT2975E26w6kD3L" target="_blank" class="btn">Follow</a>
+    </div>
+</div>
+
+<script>
+let nilaiDipilih = 0;
+
+function rate(bintang) {
+    nilaiDipilih = bintang;
+    let stars = document.querySelectorAll(".stars span");
+    stars.forEach((s, i) => {
+        s.classList.toggle("active", i < bintang);
+    });
+}
+
+function kirimRating() {
+    let nama = document.getElementById("namaRating").value;
+    if(nama === "" || nilaiDipilih === 0) return alert("Isi dulu!");
+
+    let div = document.createElement("div");
+    div.className = "comment-box";
+    div.innerHTML = "<b>" + nama + "</b>: " + nilaiDipilih + "⭐";
+
+    document.getElementById("listRating").prepend(div);
+}
+
+function kirimKomentar() {
+    let nama = document.getElementById("nama").value;
+    let pesan = document.getElementById("pesan").value;
+
+    if(nama === "" || pesan === "") return alert("Isi dulu!");
+
+    let div = document.createElement("div");
+    div.className = "comment-box";
+    div.innerHTML = "<b>" + nama + "</b><br>" + pesan;
+
+    document.getElementById("listKomentar").prepend(div);
+}
+
+function kirim() {
+    document.getElementById("notif").innerText = "✅ Bukti terkirim (simulasi)";
+}
+</script>
+
+<script>
+let nilaiDipilih = 0;
+
+// ambil data lama
+let komentarDB = JSON.parse(localStorage.getItem("komentar")) || [];
+let ratingDB = JSON.parse(localStorage.getItem("rating")) || [];
+
+// tampilkan data saat load
+window.onload = () => {
+    tampilkanKomentar();
+    tampilkanRating();
+};
+
+// ⭐ pilih bintang
+function rate(bintang) {
+    nilaiDipilih = bintang;
+    let stars = document.querySelectorAll(".stars span");
+    stars.forEach((s, i) => {
+        s.classList.toggle("active", i < bintang);
+    });
+}
+
+// kirim rating
+function kirimRating() {
+    let nama = document.getElementById("namaRating").value;
+
+    if(nama === "" || nilaiDipilih === 0) return alert("Isi dulu!");
+
+    ratingDB.push({nama, nilai: nilaiDipilih});
+    localStorage.setItem("rating", JSON.stringify(ratingDB));
+
+    tampilkanRating();
+}
+
+// tampilkan rating
+function tampilkanRating() {
+    let list = document.getElementById("listRating");
+    list.innerHTML = "";
+
+    let total = 0;
+
+    ratingDB.forEach(r => {
+        total += r.nilai;
+
+        let div = document.createElement("div");
+        div.className = "comment-box";
+        div.innerHTML = "<b>" + r.nama + "</b>: " + r.nilai + "⭐";
+        list.appendChild(div);
+    });
+
+    let rata = ratingDB.length ? (total / ratingDB.length).toFixed(1) : 0;
+    document.getElementById("ratingText").innerText = "⭐ Rata-rata: " + rata;
+}
+
+// kirim komentar
+function kirimKomentar() {
+    let nama = document.getElementById("nama").value;
+    let pesan = document.getElementById("pesan").value;
+    let foto = document.getElementById("foto").files[0];
+
+    if(nama === "" || pesan === "") return alert("Isi dulu!");
+
+    let reader = new FileReader();
+    reader.onload = function(e) {
+        let data = {
+            nama,
+            pesan,
+            foto: e.target.result
+        };
+
+        komentarDB.push(data);
+        localStorage.setItem("komentar", JSON.stringify(komentarDB));
+
+        tampilkanKomentar();
+    };
+
+    if(foto){
+        reader.readAsDataURL(foto);
+    } else {
+        komentarDB.push({nama, pesan, foto:null});
+        localStorage.setItem("komentar", JSON.stringify(komentarDB));
+        tampilkanKomentar();
+    }
+}
+
+// tampilkan komentar
+function tampilkanKomentar() {
+    let list = document.getElementById("listKomentar");
+    list.innerHTML = "";
+
+    komentarDB.slice().reverse().forEach(k => {
+        let div = document.createElement("div");
+        div.className = "comment-box";
+
+        let fotoHTML = k.foto ? `<img src="${k.foto}" style="width:40px;height:40px;border-radius:50%;">` : "";
+
+        div.innerHTML = `
+            ${fotoHTML}
+            <b>${k.nama}</b><br>
+            ${k.pesan}
+        `;
+
+        list.appendChild(div);
+    });
+}
+
+// tombol musik
+function toggleMusic() {
+    let audio = document.getElementById("musik");
+    if(audio.paused){
+        audio.play();
+    } else {
+        audio.pause();
+    }
+}
+
+// upload bukti
+function kirim() {
+    document.getElementById("notif").innerText = "✅ Bukti terkirim (simulasi)";
+}
+</script>
+</body>
+<script>
+let komentarDB = JSON.parse(localStorage.getItem("komentar")) || [];
+
+// tampil saat buka web
+window.addEventListener("load", tampilkanKomentar);
+
+function kirimKomentar() {
+    let nama = document.getElementById("nama").value;
+    let pesan = document.getElementById("pesan").value;
+    let foto = document.getElementById("fotoLink").value;
+
+    if(nama === "" || pesan === "") {
+        alert("Isi dulu ya!");
+        return;
+    }
+
+    let data = {nama, pesan, foto};
+
+    komentarDB.push(data);
+    localStorage.setItem("komentar", JSON.stringify(komentarDB));
+
+    tampilkanKomentar();
+
+    // reset input
+    document.getElementById("nama").value = "";
+    document.getElementById("pesan").value = "";
+    document.getElementById("fotoLink").value = "";
+}
+
+function tampilkanKomentar() {
+    let list = document.getElementById("listKomentar");
+    list.innerHTML = "";
+
+    komentarDB.slice().reverse().forEach(k => {
+        let div = document.createElement("div");
+        div.className = "comment-box";
+
+        let fotoHTML = k.foto 
+            ? `<img src="${k.foto}" style="width:40px;height:40px;border-radius:50%;margin-right:10px;">`
+            : "";
+
+        div.innerHTML = `
+            <div style="display:flex;align-items:center;gap:10px;">
+                ${fotoHTML}
+                <b>${k.nama}</b>
+            </div>
+            <p>${k.pesan}</p>
+        `;
+
+        list.appendChild(div);
+    });
+}
+</script>
+</html>
